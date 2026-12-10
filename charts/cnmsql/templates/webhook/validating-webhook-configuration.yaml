@@ -113,6 +113,31 @@ webhooks:
     service:
       name: {{ include "cnmsql.resourceName" (dict "suffix" "webhook-service" "context" $) }}
       namespace: {{ .Release.Namespace }}
+      path: /validate-mysql-cnmsql-io-v1alpha1-pooler
+  failurePolicy: Fail
+  name: vpooler-v1alpha1.cnmsql.co
+  rules:
+  - apiGroups:
+    - mysql.cnmsql.co
+    apiVersions:
+    - v1alpha1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - poolers
+  sideEffects: None
+  {{- if .Values.rbac.namespaced }}
+  namespaceSelector:
+    matchLabels:
+      "kubernetes.io/metadata.name": {{ .Release.Namespace | quote }}
+  {{- end }}
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: {{ include "cnmsql.resourceName" (dict "suffix" "webhook-service" "context" $) }}
+      namespace: {{ .Release.Namespace }}
       path: /validate--v1-pod
   failurePolicy: Fail
   name: vinstancepod-v1alpha1.cnmsql.co

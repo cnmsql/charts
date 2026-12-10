@@ -31,6 +31,9 @@ manager:
   ##       credentials. Every Cluster author shares that identity.
   ##   --extra-plugins=name[=library.so],...  server plugins that
   ##       spec.mysql.plugins accepts on top of the built-in list.
+  ##   --pooler-image=<image>  default ProxySQL image for Poolers that set no
+  ##       spec.imageName (empty: the operator's built-in default,
+  ##       ghcr.io/cnmsql/cnmsql-proxysql at the version it was released with).
   ##
   args:
   - --leader-elect

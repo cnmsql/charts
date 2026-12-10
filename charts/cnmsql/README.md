@@ -119,6 +119,9 @@ kubectl delete crd clusters.mysql.cnmsql.co \
   backups.mysql.cnmsql.co \
   scheduledbackups.mysql.cnmsql.co \
   databases.mysql.cnmsql.co \
+  databaseusers.mysql.cnmsql.co \
+  logicalrestores.mysql.cnmsql.co \
+  poolers.mysql.cnmsql.co \
   imagecatalogs.mysql.cnmsql.co \
   clusterimagecatalogs.mysql.cnmsql.co
 ```
