@@ -1,0 +1,9 @@
+# Artifact Hub repository metadata for oci://ghcr.io/cnmsql/charts/cnmsql.
+# The release workflow pushes this file to the same OCI repository under the
+# `artifacthub.io` tag; Artifact Hub reads it from there.
+# https://artifacthub.io/docs/topics/repositories/helm-charts/#oci-support
+#
+# repositoryID is the ID of this repository in the Artifact Hub control panel.
+# Artifact Hub matches it to grant the Verified Publisher badge.
+repositoryID: 26ec116a-0be8-4c14-a203-fafa44c0a55a
+owners: []

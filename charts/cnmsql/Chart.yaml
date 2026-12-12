@@ -6,11 +6,125 @@ type: application
 version: 0.11.0
 appVersion: "0.11.0"
 
+home: https://cnmsql.co
+icon: https://raw.githubusercontent.com/cnmsql/cnmsql/main/docs/static/img/cnmsql.png
+sources:
+- https://github.com/cnmsql/cnmsql
+- https://github.com/cnmsql/charts
+
 keywords:
 - kubernetes
 - operator
 - mysql
+- mariadb
+- percona
 - database
+- backup
+- high-availability
 
 annotations:
   kubebuilder.io/generated-by: kubebuilder
+  # Artifact Hub metadata: https://artifacthub.io/docs/topics/annotations/helm/
+  # Bump the image tag in artifacthub.io/images together with appVersion.
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/category: database
+  artifacthub.io/operator: "true"
+  artifacthub.io/operatorCapabilities: Deep Insights
+  artifacthub.io/links: |
+    - name: Documentation
+      url: https://cnmsql.co
+    - name: Operator source
+      url: https://github.com/cnmsql/cnmsql
+    - name: Chart source
+      url: https://github.com/cnmsql/charts
+    - name: Report an issue
+      url: https://github.com/cnmsql/cnmsql/issues
+  artifacthub.io/images: |
+    - name: cnmsql
+      image: ghcr.io/cnmsql/cnmsql:0.11.0
+  artifacthub.io/crds: |
+    - kind: Cluster
+      version: v1alpha1
+      name: clusters.mysql.cnmsql.co
+      displayName: Cluster
+      description: A MySQL or MariaDB cluster with one primary, GTID replicas and automatic failover
+    - kind: Database
+      version: v1alpha1
+      name: databases.mysql.cnmsql.co
+      displayName: Database
+      description: A schema with its owner, users and privileges, managed declaratively
+    - kind: DatabaseUser
+      version: v1alpha1
+      name: databaseusers.mysql.cnmsql.co
+      displayName: Database User
+      description: An installation-wide MySQL account and its grants, not scoped to one schema
+    - kind: Backup
+      version: v1alpha1
+      name: backups.mysql.cnmsql.co
+      displayName: Backup
+      description: A one-shot physical or logical backup to S3-compatible object storage
+    - kind: ScheduledBackup
+      version: v1alpha1
+      name: scheduledbackups.mysql.cnmsql.co
+      displayName: Scheduled Backup
+      description: Cron-driven backups of a Cluster
+    - kind: LogicalRestore
+      version: v1alpha1
+      name: logicalrestores.mysql.cnmsql.co
+      displayName: Logical Restore
+      description: Loads a logical dump into a running Cluster
+    - kind: Pooler
+      version: v1alpha1
+      name: poolers.mysql.cnmsql.co
+      displayName: Pooler
+      description: A ProxySQL connection pooler in front of a Cluster, with optional read/write split
+    - kind: ImageCatalog
+      version: v1alpha1
+      name: imagecatalogs.mysql.cnmsql.co
+      displayName: Image Catalog
+      description: Maps MySQL major versions to instance images within a namespace
+    - kind: ClusterImageCatalog
+      version: v1alpha1
+      name: clusterimagecatalogs.mysql.cnmsql.co
+      displayName: Cluster Image Catalog
+      description: Maps MySQL major versions to instance images for the whole Kubernetes cluster
+  artifacthub.io/crdsExamples: |
+    - apiVersion: mysql.cnmsql.co/v1alpha1
+      kind: Cluster
+      metadata:
+        name: cluster-sample
+      spec:
+        instances: 3
+        imageName: ghcr.io/cnmsql/cnmsql-instance:8.4
+        storage:
+          size: 10Gi
+        bootstrap:
+          initdb:
+            database: app
+            owner: app
+    - apiVersion: mysql.cnmsql.co/v1alpha1
+      kind: Database
+      metadata:
+        name: testdb
+      spec:
+        cluster:
+          name: cluster-sample
+        reclaimPolicy: delete
+        users:
+        - name: testdb
+          passwordSecret:
+            name: testdb-user
+            key: password
+          grants:
+          - privileges:
+            - ALL
+    - apiVersion: mysql.cnmsql.co/v1alpha1
+      kind: Pooler
+      metadata:
+        name: pooler-sample
+      spec:
+        cluster:
+          name: cluster-sample
+        instances: 2
+        readWriteSplit:
+          enabled: true
