@@ -3,8 +3,7 @@
 # `artifacthub.io` tag; Artifact Hub reads it from there.
 # https://artifacthub.io/docs/topics/repositories/helm-charts/#oci-support
 #
-# After the repository is added on artifacthub.io, uncomment repositoryID with
-# the ID shown in the Artifact Hub control panel to get the Verified Publisher
-# badge.
-# repositoryID: <artifact-hub-repository-id>
+# repositoryID is the ID of this repository in the Artifact Hub control panel.
+# Artifact Hub matches it to grant the Verified Publisher badge.
+repositoryID: 26ec116a-0be8-4c14-a203-fafa44c0a55a
 owners: []
