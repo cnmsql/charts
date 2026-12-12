@@ -60,7 +60,7 @@ CRDs are kept by default (`crd.keep=true`) so uninstalling a release does not re
 
 ## OCI releases
 
-The chart is packaged and pushed to GitHub Container Registry on every pushed tag that starts with `v` and on workflow dispatch. Install from OCI:
+The chart is packaged and pushed to GitHub Container Registry on every pushed tag that starts with `cnmsql-v` and on workflow dispatch. The same workflow publishes `artifacthub-repo.yml` as repository metadata for [Artifact Hub](https://artifacthub.io/packages/search?ts_query_web=cnmsql). Install from OCI:
 
 ```bash
 helm install cnmsql oci://ghcr.io/cnmsql/charts/cnmsql \
